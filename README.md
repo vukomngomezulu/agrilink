@@ -190,4 +190,4 @@ More detail: [docs/IMPROVEMENTS_v0.9.2.md](docs/IMPROVEMENTS_v0.9.2.md).
 
 Final-year project, Department of Computer Science (Group Project)
 
-*No licence has been chosen yet. Until one is added, all rights are reserved by the authors.*
+*All rights are reserved by the authors.*
