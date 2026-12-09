@@ -1,0 +1,35 @@
+# AgriLink: API + web, restarted automatically.
+#   docker compose up -d --build     start (or rebuild after changes)
+#   docker compose logs -f           watch the logs
+#   docker compose down              stop (data is kept in the volume)
+# Settings come from the .env file next to this one (copy .env.example to .env).
+name: agrilink
+
+services:
+  api:
+    build: ./agrilink-backend
+    image: agrilink-api:0.9.3
+    container_name: agrilink-api
+    restart: unless-stopped            # restart after a crash and when Docker starts
+    env_file: .env
+    environment:
+      AGRILINK_MARKET_PRICES_CSV: /app/market_prices.csv
+    ports:
+      - "${AGRILINK_BIND:-127.0.0.1}:8000:8000"
+    volumes:
+      - data:/data
+      - ./market_prices.csv:/app/market_prices.csv:ro                     # database, product photos, local email outbox
+
+  web:
+    build: ./agrilink-frontend
+    image: agrilink-web:0.9.3
+    container_name: agrilink-web
+    restart: unless-stopped
+    ports:
+      - "${AGRILINK_BIND:-127.0.0.1}:5000:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  data:

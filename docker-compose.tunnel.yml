@@ -1,0 +1,47 @@
+# AgriLink on a Windows computer, published via Cloudflare Tunnel.
+# Run: docker compose -f docker-compose.tunnel.yml up -d --build
+# Use a local origin at http://127.0.0.1:8080 (cloudflared connects here).
+# Data is kept in the SAME named Docker volume as the existing local stack.
+name: agrilink
+
+services:
+  api:
+    build: ./agrilink-backend
+    image: agrilink-api:0.9.3
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      AGRILINK_SEED: "0"            # no demo accounts on a public tunnel
+      AGRILINK_EXPOSE_OTP: "0"      # never return OTPs to browser responses
+      AGRILINK_PURGE_DEMO_FARMER: "0"  # preserve existing database users/orders
+      AGRILINK_ROOT_PATH: "/api"   # FastAPI docs use the same public prefix
+      AGRILINK_MARKET_PRICES_CSV: /app/market_prices.csv
+    volumes:
+      - data:/data
+      - ./market_prices.csv:/app/market_prices.csv:ro
+    # No host port: API is only reachable via the reverse proxy.
+
+  web:
+    build: ./agrilink-frontend
+    image: agrilink-web:0.9.3
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    # No host port: the gateway is the only local HTTP entry point.
+
+  gateway:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./deploy/nginx-tunnel.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  data:

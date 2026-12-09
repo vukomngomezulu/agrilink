@@ -1,0 +1,17 @@
+{$AGRILINK_DOMAIN} {
+    encode gzip zstd
+
+    # Reverse proxy FastAPI as /api on the public HTTPS origin.
+    # handle_path removes the /api prefix before forwarding.
+    # Disable response buffering so real-time SSE notifications flow immediately.
+    handle_path /api/* {
+        reverse_proxy api:8000 {
+            flush_interval -1
+        }
+    }
+
+    # Nginx continues to serve buyer, farmer, driver and admin pages.
+    handle {
+        reverse_proxy web:80
+    }
+}

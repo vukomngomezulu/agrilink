@@ -1,0 +1,17 @@
+# Keep secrets, local data and junk out of the image.
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+outbox/
+app/media/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+tests/
+Dockerfile
+.dockerignore

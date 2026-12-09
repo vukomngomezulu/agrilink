@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AgriLink — Admin</title>
+<meta name="theme-color" content="#189648">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../branding/favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../branding/theme.css">
+</head>
+<body class="app-admin">
+<div id="auth"></div>
+<div id="app" class="shell" hidden>
+  <div class="side-mask" id="sideMask"></div>
+  <aside class="side" id="side" aria-label="Menu">
+    <div class="side-logo"><img src="../branding/logo.png" alt="AgriLink"></div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <div class="main">
+    <div class="main-top">
+      <button class="icon-btn side-toggle" id="sideToggle" aria-label="Menu"></button>
+      <div class="ttl" id="ttl"></div>
+      <span id="langHost"></span>
+      <button class="icon-btn" id="meBtn" aria-label="Profile"></button>
+    </div>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<script src="../branding/agrilink.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

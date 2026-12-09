@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — AgriLink</title>
+<link rel="icon" href="branding/favicon.png">
+<link rel="stylesheet" href="branding/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="site-header">
+  <a class="site-brand" href="index.html">
+    <img class="site-logo" src="branding/logo.png" alt="AgriLink">
+  </a>
+  <a class="site-back" href="index.html">← Back to AgriLink</a>
+</div>
+
+<div class="site-content">
+  <div class="site-kicker">Frequently asked questions</div>
+  <h1>Common questions about AgriLink</h1>
+  <p class="site-lede">If you don't find your answer here, see the <a href="contact.html">Contact page</a>.</p>
+
+  <div id="faqList">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Why does the price of a listing change over time? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="faq-a">Fresh produce loses value the closer it gets to spoiling. AgriLink tracks how long ago each listing was harvested and adjusts the price down automatically as freshness drops, instead of leaving a fixed price on produce that's less fresh than when it was first listed. Livestock listings aren't affected by this — their price instead reflects current local demand.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Which areas does AgriLink currently serve? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="faq-a">Six pilot zones in KwaZulu-Natal: Ulundi, Empangeni, Richards Bay, Eshowe, Nongoma and Melmoth. Expansion to other provinces is planned once the model is validated in these zones.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is it free to use? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="faq-a">Yes — creating a farmer, buyer, or transport account and using the platform is free during this pilot phase.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How does checkout work — is my card actually charged? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="faq-a">AgriLink is a prototype, so checkout runs in sandbox mode against simulated card and instant-EFT payment methods. No real card is ever charged and no real money moves.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How does delivery routing work? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="faq-a">Transport providers see a route ranked by spoilage urgency rather than simply the nearest stop first — an order close to spoiling gets prioritised even if it means a slightly longer route, since the cost of a wasted delivery outweighs a few extra kilometres.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How are farmers verified? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="faq-a">Everyone who registers gets a 6-digit code by email; entering it confirms the email address and verifies the account, so farmers can start listing and drivers can start delivering straight away. Farmers and drivers also give their date of birth (you must be 18 or older) - we don't ask for ID numbers. AgriLink administrators review accounts and can flag one if something isn't right: the account holder is emailed the reason, and while flagged a farmer's listings are hidden and a driver can't take deliveries.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I leave a review after an order? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="faq-a">Yes — once an order is marked delivered, you can rate it on freshness and optionally leave a short written review, which shows on the farmer's listings for other buyers.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is AgriLink a registered company? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="faq-a">No — AgriLink is currently a final-year academic project and working prototype, not a registered commercial entity.</div>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">
+  <div class="site-footer-links">
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="cookies.html">Cookies Policy</a>
+    <a href="terms.html">Terms &amp; Conditions</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="site-footer-copy">AgriLink · KwaZulu-Natal pilot · Built as a final-year project, 2026</div>
+</div>
+
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>

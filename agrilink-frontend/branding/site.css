@@ -1,0 +1,58 @@
+/* Info pages (About, FAQ, Contact, legal) — same look as the apps: green palette,
+   washed-out field photo behind the content, Montserrat. */
+:root{
+  --bg:#FFFFFF; --surface:rgba(255,255,255,.88); --surface-2:rgba(255,255,255,.7); --surface-3:#ECECE8;
+  --action-blue:#00BF63; --action-blue-dark:#008A46; --action-blue-light:rgba(0,191,99,.12);
+  --ink:#16261C; --green:#00BF63; --green-dark:#008A46; --green-light:rgba(0,191,99,.12);
+  --amber:#D98A00; --amber-light:#FFF1D0; --red:#D64545;
+  --gray:#5F6B62; --gray-dim:#8C968E; --line:rgba(22,38,28,0.14); --line-strong:rgba(22,38,28,0.28);
+  --font-display:'Montserrat',system-ui,sans-serif; --font-body:'Montserrat',system-ui,sans-serif; --font-mono:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{color:var(--ink); font-family:var(--font-body); -webkit-font-smoothing:antialiased; line-height:1.6; background:#fff;}
+body::before{content:""; position:fixed; inset:0; z-index:-2; background:url(bg-field.jpg) center/cover no-repeat;}
+body::after{content:""; position:fixed; inset:0; z-index:-1; background:rgba(255,255,255,.80);}
+a{color:var(--green-dark);}
+::selection{background:var(--green); color:#fff;}
+
+.site-header{position:sticky; top:0; z-index:10; background:rgba(255,255,255,0.97); border-bottom:1px solid var(--line); padding:10px 20px; display:flex; align-items:center; justify-content:space-between;}
+.site-brand{display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit;}
+.site-logo{height:40px; width:auto; display:block;}
+.site-back{font-size:13px; font-weight:600; color:var(--gray); text-decoration:none; display:flex; align-items:center; gap:5px;}
+.site-back:hover{color:var(--green-dark);}
+
+.site-content{max-width:720px; margin:0 auto; padding:44px 22px 80px;}
+.site-kicker{font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:0.6px; color:var(--green-dark); text-transform:uppercase; margin-bottom:10px;}
+.site-content h1{font-family:var(--font-display); font-weight:600; font-size:34px; line-height:1.15; margin-bottom:10px;}
+.site-lede{color:var(--gray); font-size:15px; margin-bottom:34px; max-width:560px;}
+.site-content h2{font-family:var(--font-display); font-weight:600; font-size:20px; margin:34px 0 12px;}
+.site-content h3{font-family:var(--font-display); font-weight:600; font-size:16px; margin:22px 0 8px;}
+.site-content p{margin-bottom:14px; font-size:14.5px; color:var(--ink);}
+.site-content ul, .site-content ol{margin:0 0 14px 20px; font-size:14.5px;}
+.site-content li{margin-bottom:6px;}
+.site-note{font-size:12.5px; color:var(--gray); background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:18px 0;}
+.site-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:14px;}
+.updated-tag{font-family:var(--font-mono); font-size:11px; color:var(--gray-dim);}
+
+/* FAQ accordion */
+.faq-item{border-bottom:1px solid var(--line); padding:16px 0;}
+.faq-q{font-weight:700; font-size:15px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px;}
+.faq-q svg{width:16px; height:16px; flex-shrink:0; transition:transform .15s; color:var(--gray);}
+.faq-item.open .faq-q svg{transform:rotate(45deg);}
+.faq-a{max-height:0; overflow:hidden; font-size:14px; color:var(--gray); line-height:1.6;}
+.faq-item.open .faq-a{max-height:400px; margin-top:10px;}
+
+.site-footer{border-top:1px solid var(--line); margin-top:20px; padding:26px 22px 40px; text-align:center;}
+.site-footer-links{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:14px; font-size:12.5px;}
+.site-footer-links a{color:var(--gray); text-decoration:none;}
+.site-footer-links a:hover{color:var(--green-dark);}
+.site-footer-copy{font-size:11.5px; color:var(--gray-dim);}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 22px; border-radius:999px; font-weight:700; font-size:13.5px; border:2px solid #000; background:var(--surface); color:var(--ink); cursor:pointer; text-decoration:none; box-shadow:3px 3px 0 #000;}
+.btn-primary{background:var(--action-blue); color:#fff;}
+.btn-primary:hover{background:var(--action-blue-dark);}
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px;}
+@media (max-width:560px){ .contact-grid{grid-template-columns:1fr;} }
+.contact-item{display:flex; align-items:flex-start; gap:12px;}
+.contact-icon{width:38px; height:38px; border-radius:10px; background:var(--green-light); color:var(--green-dark); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.contact-icon svg{width:18px; height:18px;}

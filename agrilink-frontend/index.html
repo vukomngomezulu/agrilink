@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AgriLink — Connecting Buyers, Farmers and Logistics in KwaZulu-Natal</title>
+<meta name="description" content="AgriLink connects buyers, farmers and logistics providers in KwaZulu-Natal for a better tomorrow.">
+<meta name="theme-color" content="#00BF63">
+<link rel="icon" href="branding/favicon.png">
+<link rel="apple-touch-icon" href="branding/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="branding/theme.css">
+</head>
+<body class="app-home">
+<main class="home-wrap">
+  <div class="home-lang">
+    <span class="lg"><span data-i18n="language">Language</span> <span id="chev"></span></span>
+    <select id="langSel" data-langsel aria-label="Language" onchange="AL.setLang(this.value)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%">
+      <option value="en">English</option><option value="zu">IsiZulu</option>
+    </select>
+    <div class="muted" id="langOpts" style="font-size:13px;line-height:1.5;color:#9a9a9a"><span>English</span><br><span>IsiZulu</span></div>
+  </div>
+
+  <img class="home-logo" src="branding/logo.png" alt="AgriLink">
+  <div class="leafrule" id="leaf"></div>
+  <p class="tagline" data-i18n="tagline">Connecting Buyers, Farmers and Logistics in KwaZulu-Natal for a better tomorrow</p>
+
+  <nav class="roles" aria-label="Choose how you use AgriLink">
+    <a class="role" href="buyer-app/">
+      <div class="ri" data-icon="cart"></div>
+      <div class="rt"><b data-i18n="buyer">Buyer</b><span data-i18n="buyer_desc">Browse product, place orders and connect with trusted farmers</span></div>
+      <div class="go" data-icon="arrow"></div>
+    </a>
+    <a class="role" href="farmer-app/">
+      <div class="ri" data-icon="farmer"></div>
+      <div class="rt"><b data-i18n="farmer">Farmer</b><span data-i18n="farmer_desc">List your products, manage orders and grow your business</span></div>
+      <div class="go" data-icon="arrow"></div>
+    </a>
+    <a class="role" href="transport-app/">
+      <div class="ri" data-icon="delivery"></div>
+      <div class="rt"><b data-i18n="logistics">Logistics</b><span data-i18n="logistics_desc">Manage deliveries, track shipment and ensure timely shipment</span></div>
+      <div class="go" data-icon="arrow"></div>
+    </a>
+  </nav>
+
+  <footer class="home-foot">
+    <a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a>
+    <a href="admin-dashboard/">Admin</a>
+  </footer>
+</main>
+
+<script src="branding/agrilink.js"></script>
+<script>
+  AL.addDict('en', {
+    tagline: 'Connecting Buyers, Farmers and Logistics in KwaZulu-Natal for a better tomorrow',
+    buyer_desc: 'Browse product, place orders and connect with trusted farmers',
+    farmer_desc: 'List your products, manage orders and grow your business',
+    logistics_desc: 'Manage deliveries, track shipment and ensure timely shipment',
+  });
+  AL.addDict('zu', {
+    tagline: 'Sixhumanisa Abathengi, Abalimi Nezokuthutha KwaZulu-Natal ngekusasa eliningi',
+    buyer_desc: 'Bheka imikhiqizo, ubeke ama-oda futhi uxhumane nabalimi abathembekile',
+    farmer_desc: 'Bhala imikhiqizo yakho, uphathe ama-oda futhi ukhulise ibhizinisi lakho',
+    logistics_desc: 'Phatha ukulethwa, landelela impahla futhi uqinisekise ukulethwa ngesikhathi',
+  });
+  document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = AL.icon(el.dataset.icon); });
+  document.getElementById('chev').innerHTML = AL.icon('chevd', 'sm');
+  document.getElementById('leaf').innerHTML = AL.icon('leaf', 'sm');
+  document.querySelector('.home-lang').style.position = 'absolute';
+  AL.setLang(AL.lang, true);
+  document.getElementById('langOpts').style.display = 'none';
+  // Show the design's "Language ˅ / English / IsiZulu" list on hover/focus for pointer users
+  const box = document.querySelector('.home-lang');
+  box.addEventListener('mouseenter', () => document.getElementById('langOpts').style.display = '');
+  box.addEventListener('mouseleave', () => document.getElementById('langOpts').style.display = 'none');
+</script>
+</body>
+</html>

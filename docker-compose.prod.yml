@@ -1,0 +1,51 @@
+# HTTPS / Oracle Cloud Always Free deployment.
+# Use: docker compose -f docker-compose.prod.yml up -d --build
+# The regular docker-compose.yml remains unchanged for local development.
+name: agrilink
+
+services:
+  api:
+    build: ./agrilink-backend
+    image: agrilink-api:0.9.3
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      AGRILINK_SEED: "0"  # never create known demo passwords on the public server
+      AGRILINK_EXPOSE_OTP: "0"
+      AGRILINK_PURGE_DEMO_FARMER: "0"
+      AGRILINK_ROOT_PATH: "/api"
+      AGRILINK_MARKET_PRICES_CSV: /app/market_prices.csv
+    volumes:
+      - data:/data
+      - ./market_prices.csv:/app/market_prices.csv:ro
+    # No published port: requests arrive through Caddy on the Docker network.
+
+  web:
+    build: ./agrilink-frontend
+    image: agrilink-web:0.9.3
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    # No published port: Caddy is the only publicly reachable container.
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      AGRILINK_DOMAIN: ${AGRILINK_DOMAIN:?Set AGRILINK_DOMAIN in your .env to your DNS hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  data:
+  caddy_data:
+  caddy_config:

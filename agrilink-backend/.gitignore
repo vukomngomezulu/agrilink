@@ -1,0 +1,7 @@
+.env
+agrilink.db
+outbox/
+app/media/
+venv/
+__pycache__/
+.pytest_cache/
