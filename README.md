@@ -188,6 +188,6 @@ More detail: [docs/IMPROVEMENTS_v0.9.2.md](docs/IMPROVEMENTS_v0.9.2.md).
 
 ## Team and licence
 
-Final-year project, Department of Computer Science (Group 16). *Add team members and the supervisor here if you want them credited.*
+Final-year project, Department of Computer Science (Group Project)
 
 *No licence has been chosen yet. Until one is added, all rights are reserved by the authors.*
